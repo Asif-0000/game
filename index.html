@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Files: The Silent Witness</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/evidence.css" />
+  <link rel="stylesheet" href="css/board.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="spinner"></div>
+    <div class="mt-3 text-center text-secondary">Initializing Case Files...</div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app-shell" class="app-shell hidden">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="flex items-center gap-2">
+        <div class="logo-icon" aria-hidden="true">📁</div>
+        <h1 id="header-title">Case Files: The Silent Witness</h1>
+      </div>
+      <div class="flex items-center gap-1">
+        <button id="btn-settings" class="btn-icon" title="Settings" aria-label="Settings">⚙️</button>
+        <button id="btn-menu" class="btn-icon" title="Main Menu" aria-label="Main Menu">☰</button>
+      </div>
+    </header>
+
+    <div class="app-main">
+      <div class="app-content" id="app-content">
+        <!-- Sections injected here by navigation.js -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Main Menu Section -->
+  <section id="section-menu" class="section active">
+    <div class="menu-section">
+      <div class="menu-background"></div>
+      <div class="menu-overlay">
+        <div class="menu-content">
+          <div class="menu-logo">
+            <svg class="menu-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="10" width="80" height="80" rx="8" fill="none" stroke="#6da8d6" stroke-width="2" />
+              <line x1="30" y1="30" x2="70" y2="70" stroke="#6da8d6" stroke-width="2" stroke-linecap="round" />
+              <line x1="70" y1="30" x2="30" y2="70" stroke="#c85c63" stroke-width="2" stroke-linecap="round" />
+              <circle cx="50" cy="35" r="3" fill="#76b99b" />
+              <circle cx="50" cy="65" r="3" fill="#c85c63" />
+            </svg>
+            <h1 class="menu-title">Case Files:<br/><span>The Silent Witness</span></h1>
+            <div class="menu-subtitle">A Detective Investigation<span>.</span></div>
+          </div>
+
+          <div class="menu-actions">
+            <button id="btn-new-game" class="menu-btn" aria-label="New Investigation">
+              <span class="menu-btn-icon">🔍</span>
+              <span>New Investigation</span>
+            </button>
+            <button id="btn-continue" class="menu-btn btn-secondary" disabled aria-label="Continue Investigation">
+              <span class="menu-btn-icon">📂</span>
+              <span>Continue Investigation</span>
+            </button>
+            <button id="btn-case-archive" class="menu-btn" aria-label="Case Archive">
+              <span class="menu-btn-icon">📋</span>
+              <span>Case Archive</span>
+            </button>
+            <button id="btn-settings-menu" class="menu-btn" aria-label="Settings">
+              <span class="menu-btn-icon">⚙️</span>
+              <span>Settings</span>
+            </button>
+            <button id="btn-credits" class="menu-btn" aria-label="Credits">
+              <span class="menu-btn-icon">ℹ️</span>
+              <span>Credits</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-footer">
+          <div>Case Files: The Silent Witness &copy; 2026</div>
+          <div class="menu-credits">
+            <span>Indie Detective Game</span>
+            <a href="#" id="btn-credits-footer">Credits</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game Sections (populated by navigation.js) -->
+  <section id="section-game" class="section hidden"></section>
+  <section id="section-crime-scene" class="section hidden"></section>
+  <section id="section-evidence" class="section hidden"></section>
+  <section id="section-suspects" class="section hidden"></section>
+  <section id="section-interview" class="section hidden"></section>
+  <section id="section-board" class="section hidden"></section>
+  <section id="section-timeline" class="section hidden"></section>
+  <section id="section-accusation" class="section hidden"></section>
+  <section id="section-settings" class="section hidden"></section>
+
+  <!-- Modals -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal" id="modal-container">
+      <div class="modal-header">
+        <h2 id="modal-title">Modal Title</h2>
+        <button class="close-btn" id="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/gameData.js"></script>
+  <script src="js/gameState.js"></script>
+  <script src="js/saveSystem.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/crimeScene.js"></script>
+  <script src="js/evidence.js"></script>
+  <script src="js/suspects.js"></script>
+  <script src="js/dialogue.js"></script>
+  <script src="js/investigationBoard.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/puzzles.js"></script>
+  <script src="js/accusation.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

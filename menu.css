@@ -1,0 +1,183 @@
+/* ==========================================================================
+   CASE FILES: THE SILENT WITNESS
+   Main Menu Styling
+   ========================================================================== */
+
+.menu-section {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+
+.menu-background {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 50% 40%, #1a2432 0%, #0a0e14 100%);
+  z-index: 0;
+}
+
+.menu-overlay {
+  position: relative;
+  z-index: 10;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-content {
+  flex: 1;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.menu-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 3rem;
+  animation: menuFadeIn 1s ease forwards;
+}
+
+.menu-logo-svg {
+  width: 120px;
+  height: 120px;
+  filter: drop-shadow(0 0 12px rgba(109, 168, 214, 0.3));
+}
+
+.menu-title {
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.menu-title span {
+  color: var(--accent-blue);
+}
+
+.menu-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+}
+
+.menu-subtitle span {
+  color: var(--text-muted);
+}
+
+.menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 2rem;
+  animation: menuFadeIn 1.2s ease forwards;
+}
+
+.menu-btn {
+  width: 100%;
+  padding: 1.125rem 2rem;
+  font-size: 1.125rem;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  background: var(--card-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: var(--radius-lg);
+}
+
+.menu-btn:hover {
+  background: var(--card-elevated);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  transform: translateX(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.menu-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  border-color: var(--bg-secondary);
+}
+
+.menu-btn-icon {
+  margin-right: 1rem;
+  font-size: 1.5rem;
+  opacity: 0.7;
+}
+
+.menu-btn-hot {
+  background: linear-gradient(135deg, rgba(200, 92, 99, 0.15) 0%, rgba(200, 92, 99, 0.05) 100%);
+  border: 1px solid var(--evidence-red);
+}
+
+.menu-btn-hot:hover {
+  background: rgba(200, 92, 99, 0.25);
+  border-color: var(--evidence-red);
+  color: var(--evidence-red);
+}
+
+.menu-footer {
+  padding: 2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.menu-credits a {
+  color: var(--text-secondary);
+  margin-left: 0.5rem;
+}
+
+.menu-credits a:hover { color: var(--accent-blue); }
+
+/* --- Animated Dust Particles --- */
+.dust-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(231, 237, 243, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  animation: dustFloat linear infinite;
+}
+
+@keyframes dustFloat {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
+}
+
+@keyframes menuFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .menu-title { font-size: 2.5rem; }
+  .menu-content { padding: 1.5rem; }
+  .menu-footer { flex-direction: column; gap: 1rem; padding: 1.5rem; text-align: center; }
+}

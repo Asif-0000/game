@@ -1,0 +1,391 @@
+/* ==========================================================================
+   CASE FILES: THE SILENT WITNESS
+   Main Game Interface
+   ========================================================================== */
+
+.game-section {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.game-title {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.game-nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  padding: 0.75rem 1.25rem;
+  background: var(--card-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.nav-btn:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.nav-btn.active {
+  background: var(--accent-blue);
+  color: var(--text-inverse);
+  border-color: var(--accent-blue);
+}
+
+.game-body {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 2rem;
+  height: calc(100vh - 180px);
+  overflow: hidden;
+}
+
+.game-main-panel {
+  overflow-y: auto;
+  padding-right: 1rem;
+}
+
+.game-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+}
+
+.objectives-panel {
+  background: var(--card-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  position: sticky;
+  top: 1rem;
+}
+
+.objectives-panel h3 {
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+  color: var(--accent-blue);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+.objective-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.objective-item.completed .objective-text {
+  color: var(--success-green);
+  text-decoration: line-through;
+}
+
+.objective-checkbox {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all var(--transition-fast);
+}
+
+.objective-item.completed .objective-checkbox {
+  border-color: var(--success-green);
+  background: var(--success-green);
+}
+
+.objective-item.completed .objective-checkbox::after {
+  content: '✓';
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.progress-panel {
+  background: var(--card-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+
+.progress-panel h3 {
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+  color: var(--accent-blue);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+.progress-item {
+  margin-bottom: 1.25rem;
+}
+
+.progress-item:last-child { margin-bottom: 0; }
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.375rem;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: var(--text-muted);
+  padding: 3rem;
+}
+
+.empty-state svg { font-size: 3rem; margin-bottom: 1rem; opacity: 0.3; }
+
+/* --- Investigation Object Grid --- */
+.investigation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.investigation-object {
+  background: var(--card-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.investigation-object:hover {
+  border-color: var(--accent-blue);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.investigation-object.discovered {
+  border-color: var(--success-green);
+  background: rgba(118, 185, 155, 0.05);
+}
+
+.investigation-object.locked {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.investigation-object.locked:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--border-color);
+}
+
+.object-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.object-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.object-status {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.object-status.clean { color: var(--text-muted); }
+.object-status.clue { color: var(--accent-blue); }
+.object-status.discovered { color: var(--success-green); }
+
+.discovery-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: var(--success-green);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  animation: popIn 0.4s ease;
+}
+
+/* --- Crime Scene Visual --- */
+.crime-scene-visual {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crime-scene-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 900px;
+  max-height: 600px;
+  display: block;
+}
+
+.investigation-hotspot {
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.investigation-hotspot:hover {
+  filter: drop-shadow(0 0 8px rgba(109, 168, 214, 0.4));
+}
+
+/* --- Crime Scene Inspection Panel --- */
+.inspection-panel {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: rgba(16, 21, 28, 0.95);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  overflow-y: auto;
+  animation: fadeIn var(--transition-base);
+}
+
+.inspection-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.inspection-header h2 {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.inspection-visual {
+  width: 100%;
+  height: 200px;
+  background: var(--card-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: var(--text-muted);
+}
+
+.inspection-description {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.inspection-notes {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.inspection-notes h4 {
+  font-size: 0.9rem;
+  color: var(--accent-blue);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.inspection-notes p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.inspection-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .game-body {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: calc(100vh - 180px);
+  }
+
+  .game-sidebar {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .game-header-bar { flex-direction: column; align-items: flex-start; }
+  .game-nav { width: 100%; overflow-x: auto; }
+  .nav-btn { white-space: nowrap; flex-shrink: 0; }
+  .game-section { padding: 1rem; }
+}
